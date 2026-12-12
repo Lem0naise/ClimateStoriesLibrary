@@ -42,3 +42,5 @@ next-env.d.ts
 
 # gitignore 
 **/.DS_Store
+/test-results/
+/playwright-report/

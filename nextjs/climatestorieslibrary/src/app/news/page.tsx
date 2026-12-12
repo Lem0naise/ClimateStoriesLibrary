@@ -63,18 +63,16 @@ export default function News() {
   };
 
   return (
-    <div className="min-h-fit pb-[10vh] bg-[color:var(--background)] transition-colors duration-300">
-      <div className="max-w-full md:max-w-[80vw] mx-auto py-4 md:py-10 px-3 md:px-5 text-green-600">
-        <div className="bg-[color:var(--boxcolor)] rounded-[8px] md:rounded-[15px] backdrop-blur-sm border-[3px] md:border-[5px] border-[rgba(140,198,63,0.2)] text-center p-3 md:p-10 pt-2 md:pt-2 pb-4 md:pb-10 mb-4 md:mb-8">
+    <div className="min-h-fit bg-[color:var(--background)] transition-colors duration-300">
+      <div className="site-width page-spacing">
+        <div className="surface text-center mb-4 md:mb-8">
           
           {/* Header */}
-          <h2 className="text-[color:var(--lightgreen)] text-[clamp(24px,6vw,50px)] mb-2 md:mb-5 hidden sm:block font-bold">
-            Climate Stories Library News
-          </h2>
-          <h2 className="text-[color:var(--lightgreen)] text-[clamp(24px,6vw,50px)] mb-2 md:mb-5 block sm:hidden font-bold">
-            Library News
-          </h2>
-          <p className="text-[color:var(--lightgreen)] text-[clamp(12px,3vw,18px)] leading-relaxed opacity-90 max-w-[700px] mx-auto mb-4 md:mb-10">
+          <h1 className="page-title">
+            <span className="hidden sm:inline">Climate Stories Library News</span>
+            <span className="sm:hidden">Library News</span>
+          </h1>
+          <p className="text-[color:var(--lightgreen)] text-base md:text-lg leading-relaxed opacity-90 max-w-[700px] mx-auto mb-4 md:mb-10">
             Stay updated with the latest news, insights, and developments from the Climate Stories Library project.
           </p>
 
@@ -131,7 +129,7 @@ export default function News() {
           <div className="mt-6 md:mt-9">
             <Link 
               href="/" 
-              className="inline-block bg-[color:var(--lightgreen)] text-[color:var(--darkgreen)] py-3 md:py-4 px-6 md:px-9 rounded-lg no-underline font-semibold text-[clamp(12px,3vw,18px)] transition-all duration-300 hover:bg-[color:var(--darkgreen)] hover:text-[color:var(--lightgreen)] hover:-translate-y-0.5 hover:shadow-[0_5px_15px_rgba(140,198,63,0.3)]"
+              className="inline-block bg-[color:var(--lightgreen)] text-[color:var(--darkgreen)] py-3 md:py-4 px-6 md:px-9 rounded-lg no-underline font-semibold text-base md:text-lg transition-all duration-300 hover:bg-[color:var(--darkgreen)] hover:text-[color:var(--lightgreen)] hover:-translate-y-0.5 hover:shadow-[0_5px_15px_rgba(140,198,63,0.3)]"
             >
               View Climate Stories
             </Link>
@@ -140,7 +138,7 @@ export default function News() {
           <div className="mt-6 md:mt-9">
             <Link 
               href="/connect" 
-              className="inline-block bg-[color:var(--lightgreen)] text-[color:var(--darkgreen)] py-3 md:py-4 px-6 md:px-9 rounded-lg no-underline font-semibold text-[clamp(12px,3vw,18px)] transition-all duration-300 hover:bg-[color:var(--darkgreen)] hover:text-[color:var(--lightgreen)] hover:-translate-y-0.5 hover:shadow-[0_5px_15px_rgba(140,198,63,0.3)]"
+              className="inline-block bg-[color:var(--lightgreen)] text-[color:var(--darkgreen)] py-3 md:py-4 px-6 md:px-9 rounded-lg no-underline font-semibold text-base md:text-lg transition-all duration-300 hover:bg-[color:var(--darkgreen)] hover:text-[color:var(--lightgreen)] hover:-translate-y-0.5 hover:shadow-[0_5px_15px_rgba(140,198,63,0.3)]"
             >
               View Grassroots Groups
             </Link>

@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { createSubmission } from '@/utils/useSupabase';
 
 export default function Share() {
-  const [isConsentExpanded, setIsConsentExpanded] = useState(false);
+  const [isConsentExpanded, setIsConsentExpanded] = useState(true)
   const [consentChecks, setConsentChecks] = useState({
     shareStory: false,
     dataProcessing: false,
@@ -67,19 +67,19 @@ export default function Share() {
   };
 
   return (
-    <div className="min-h-fit pb-[10vh] bg-[color:var(--background)] transition-colors duration-300">
-      <div className="max-w-full md:max-w-[80vw] mx-auto py-4 md:py-10 px-3 md:px-5 text-green-600">
-        <div className="bg-[color:var(--boxcolor)] rounded-[8px] md:rounded-[15px] backdrop-blur-sm border-[3px] md:border-[5px] border-[rgba(140,198,63,0.2)] text-center p-3 md:p-10 pt-2 md:pt-2 pb-4 md:pb-10 mb-4 md:mb-4">
-          <h1 className="text-[color:var(--lightgreen)] text-[clamp(24px,6vw,50px)] mb-2 md:mb-5 font-bold">
+    <div className="min-h-fit bg-[color:var(--background)] transition-colors duration-300">
+      <div className="site-width page-spacing">
+        <div className="surface text-center mb-4 md:mb-4">
+          <h1 className="text-[color:var(--lightgreen)] page-title font-bold">
             Share Your Climate Story
           </h1>
-          <p className="text-[color:var(--lightgreen)] text-[clamp(12px,3vw,18px)] leading-relaxed opacity-90 max-w-[700px] mx-auto mb-2">
+          <p className="text-[color:var(--lightgreen)] text-base md:text-lg leading-relaxed opacity-90 max-w-[700px] mx-auto mb-2">
             Your voice matters. Every story helps build understanding and connection across our global community. Your story might be the one that really impacts one particular listener and inspires them to act. 
           </p>
         </div>
 
         <div className="space-y-4 md:space-y-8">
-          <section className="bg-[color:var(--boxcolor)] rounded-[8px] md:rounded-[15px] backdrop-blur-sm border-[3px] md:border-[5px] border-[rgba(140,198,63,0.2)] p-4 md:p-9">
+          <section className="surface">
             <h2 className="text-[color:var(--lightgreen)] text-[clamp(18px,4vw,32px)] mb-4 md:mb-6 font-bold">
               How to Share Your Story
             </h2>
@@ -90,7 +90,7 @@ export default function Share() {
                 { num: "3", title: "Introduce Yourself", desc: "Some people like to start with their name - others prefer to use their occupation: e.g, 'I am a farmer from...' or 'I am a grandmother from...'. You can also use a pseudonym." },
                 { num: "4", title: "Keep It Clear", desc: "Try to limit background noise and speak clearly. Good audio helps your story reach more people." }
               ].map((step, index) => (
-                <div key={index} className="flex items-start gap-3 md:gap-5 p-3 md:p-5 bg-[rgba(255,255,255,0.08)] rounded-lg border border-[rgba(140,198,63,0.2)]">
+                <div key={index} className="flex items-start gap-3 md:gap-5 py-2">
                   <div className="bg-[color:var(--lightgreen)] text-[color:var(--darkgreen)] w-8 h-8 md:w-10 md:h-10 rounded-full flex items-center justify-center font-bold text-sm md:text-lg flex-shrink-0">
                     {step.num}
                   </div>
@@ -98,7 +98,7 @@ export default function Share() {
                     <h3 className="text-[color:var(--lightgreen)] text-[clamp(14px,3vw,20px)] mb-2 font-semibold">
                       {step.title}
                     </h3>
-                    <p className="text-[color:var(--lightgreen)] text-[clamp(12px,2.5vw,16px)] leading-relaxed opacity-90">
+                    <p className="text-[color:var(--lightgreen)] text-base leading-relaxed opacity-90">
                       {step.desc}
                     </p>
                   </div>
@@ -107,7 +107,7 @@ export default function Share() {
             </div>
           </section>
 
-          <section className="bg-[color:var(--boxcolor)] rounded-[8px] md:rounded-[15px] backdrop-blur-sm border-[3px] md:border-[5px] border-[rgba(140,198,63,0.2)] p-4 md:p-9">
+          <section className="surface">
             <h2 className="text-[color:var(--lightgreen)] text-[clamp(18px,4vw,32px)] mb-4 md:mb-6 font-bold">
               Frequently Asked Questions
             </h2>
@@ -117,11 +117,11 @@ export default function Share() {
                 { question: "My story seems small compared to major disasters!", answer: "Every story matters. We aim to collect everything from small local observations in someone's garden over decades, to major changes in livelihoods at the frontlines of the climate crisis. No story is too small." },
                 { question: "Should my video be portrait or landscape?", answer: "Whichever format works best for you! Landscape will allow you to capture more detail." }
               ].map((faq, index) => (
-                <div key={index} className="p-3 md:p-5 bg-[rgba(255,255,255,0.08)] rounded-lg border border-[rgba(140,198,63,0.2)]">
+                <div key={index} className="py-2">
                   <h3 className="text-[color:var(--lightgreen)] text-[clamp(14px,3vw,20px)] mb-2 font-semibold">
                     {faq.question}
                   </h3>
-                  <p className="text-[color:var(--lightgreen)] text-[clamp(12px,2.5vw,16px)] leading-relaxed opacity-90">
+                  <p className="text-[color:var(--lightgreen)] text-base leading-relaxed opacity-90">
                     {faq.answer}
                   </p>
                 </div>
@@ -129,11 +129,11 @@ export default function Share() {
             </div>
           </section>
 
-          <section className="bg-[color:var(--boxcolor)] rounded-[8px] md:rounded-[15px] backdrop-blur-sm border-[3px] md:border-[5px] border-[rgba(140,198,63,0.2)] text-center p-4 md:p-9">
+          <section className="surface text-center">
             <h2 className="text-[color:var(--lightgreen)] text-[clamp(18px,4vw,32px)] mb-4 md:mb-6 font-bold">
               Ready to Share?
             </h2>
-            <p className="text-[color:var(--lightgreen)] text-[clamp(12px,2.5vw,16px)] leading-relaxed opacity-90 mb-4 md:mb-6">
+            <p className="text-[color:var(--lightgreen)] text-base leading-relaxed opacity-90 mb-4 md:mb-6">
               Thank you for wanting to share your story with the Climate Stories Library!
             </p>
 
@@ -141,20 +141,22 @@ export default function Share() {
             <div className="mb-6 md:mb-8 text-left">
               <div className="bg-[rgba(255,255,255,0.05)] rounded-lg border border-[rgba(140,198,63,0.2)] overflow-hidden">
                 <button
+                  aria-expanded={isConsentExpanded}
                   onClick={() => setIsConsentExpanded(!isConsentExpanded)}
                   className="cursor-pointer w-full p-4 md:p-6 flex items-center justify-between text-[color:var(--lightgreen)] hover:bg-[rgba(255,255,255,0.05)] transition-colors"
                 >
                   <span className="text-[clamp(16px,3.5vw,22px)] font-semibold">Upload Your Story Here</span>
+                  <span aria-hidden="true">{isConsentExpanded ? '−' : '+'}</span>
                 </button>
 
-                {true && (
+                {isConsentExpanded && (
                   <div className="p-4 md:p-6 border-t border-[rgba(140,198,63,0.2)]">
                     {/* Consent Form */}
                     <div className="mb-6">
                       <h3 className="text-[color:var(--lightgreen)] text-[clamp(16px,3vw,20px)] font-semibold mb-4">
                         Consent & Permissions
                       </h3>
-                      <div className="space-y-3 text-[clamp(12px,2.5vw,14px)]">
+                      <div className="space-y-3 text-base">
                         <label className="flex items-start gap-3 cursor-pointer">
                           <input
                             type="checkbox"
@@ -206,13 +208,13 @@ export default function Share() {
 
                    
            
-                      <div className="mb-6 p-4 bg-[rgba(255,255,255,0.05)] rounded-lg border border-[rgba(140,198,63,0.1)]">
+                      <div className="mb-6 ">
                         <h3 className="text-[color:var(--lightgreen)] text-[clamp(16px,3vw,20px)] font-semibold mb-4">
                           Your Details
                         </h3>
                         
                         {/* Anonymity Toggle */}
-                        <div className="mb-6 p-4 bg-[rgba(255,255,255,0.05)] rounded-lg border border-[rgba(140,198,63,0.2)]">
+                        <div className="mb-6 py-2">
                           <label className="flex items-center gap-3 cursor-pointer">
                             <input
                               type="checkbox"
@@ -229,7 +231,7 @@ export default function Share() {
                               I want to remain anonymous
                             </span>
                           </label>
-                          <p className="text-[color:var(--lightgreen)] text-[clamp(12px,2.5vw,14px)] opacity-70 mt-2 ml-7">
+                          <p className="text-[color:var(--lightgreen)] text-base opacity-70 mt-2 ml-7">
                             {isAnonymous 
                               ? "Your story will be attributed only by location and/or occupation" 
                               : "If not, your story will be attributed with your preferred name and location"
@@ -240,68 +242,68 @@ export default function Share() {
                         <div className="grid gap-4 md:grid-cols-2">
                           {!isAnonymous && (
                             <div>
-                              <label className="block text-[color:var(--lightgreen)] text-[clamp(12px,2.5vw,14px)] mb-2 font-medium">
+                              <label htmlFor="share-name" className="block text-[color:var(--lightgreen)] text-base mb-2 font-medium">
                                 Preferred Introduction *
                               </label>
-                              <input
+                              <input id="share-name"
                                 type="text"
                                 value={userDetails.name}
                                 onChange={(e) => setUserDetails(prev => ({...prev, name: e.target.value}))}
-                                className="w-full p-3 rounded-lg bg-[rgba(255,255,255,0.1)] border border-[rgba(140,198,63,0.3)] text-[color:var(--lightgreen)] text-[clamp(12px,2.5vw,14px)] focus:outline-none focus:border-[color:var(--lightgreen)]"
+                                className="w-full p-3 rounded-lg bg-[rgba(255,255,255,0.1)] border border-[rgba(140,198,63,0.3)] text-[color:var(--lightgreen)] text-base focus:outline-none focus:border-[color:var(--lightgreen)]"
                                 placeholder="How you want to be known"
                               />
                             </div>
                           )}
                           <div className={!isAnonymous ? "" : "md:col-span-2"}>
-                            <label className="block text-[color:var(--lightgreen)] text-[clamp(12px,2.5vw,14px)] mb-2 font-medium">
+                            <label htmlFor="share-location" className="block text-[color:var(--lightgreen)] text-base mb-2 font-medium">
                               Location *
                             </label>
-                            <input
+                            <input id="share-location"
                               type="text"
                               value={userDetails.location}
                               onChange={(e) => setUserDetails(prev => ({...prev, location: e.target.value}))}
-                              className="w-full p-3 rounded-lg bg-[rgba(255,255,255,0.1)] border border-[rgba(140,198,63,0.3)] text-[color:var(--lightgreen)] text-[clamp(12px,2.5vw,14px)] focus:outline-none focus:border-[color:var(--lightgreen)]"
+                              className="w-full p-3 rounded-lg bg-[rgba(255,255,255,0.1)] border border-[rgba(140,198,63,0.3)] text-[color:var(--lightgreen)] text-base focus:outline-none focus:border-[color:var(--lightgreen)]"
                               placeholder="City, Country"
                             />
                           </div>
                         </div>
 
                         {/* Contact Information Section */}
-                        <div className="mt-4 p-4 bg-[rgba(255,255,255,0.05)] rounded-lg border border-[rgba(140,198,63,0.2)]">
+                        <div className="mt-4 py-2">
                           <h4 className="text-[color:var(--lightgreen)] text-[clamp(14px,3vw,18px)] font-semibold mb-3">
                             Contact Information *
                           </h4>
-                          <p className="text-[color:var(--lightgreen)] text-[clamp(12px,2.5vw,14px)] opacity-80 mb-4">
+                          <p className="text-[color:var(--lightgreen)] text-base opacity-80 mb-4">
                             Please provide at least one way for us to contact you. This is only for consent verification and story-related questions - we will never use your details for marketing or spam.
                           </p>
                           <div className="grid gap-4 md:grid-cols-2">
                             <div>
-                              <label className={`block text-[clamp(12px,2.5vw,14px)] mb-2 font-medium ${
-                                !hasContactMethod ? 'text-orange-300' : 'text-[color:var(--lightgreen)]'
+                              <label htmlFor="share-email" className={`block text-base mb-2 font-medium ${
+                                !hasContactMethod ? 'text-orange-900' : 'text-[color:var(--lightgreen)]'
                               }`}>
                                 Email {!userDetails.tel && '(required if no phone)'}
                               </label>
-                              <input
+                              <input id="share-email"
                                 type="email"
                                 value={userDetails.email}
                                 onChange={(e) => setUserDetails(prev => ({...prev, email: e.target.value}))}
-                                className={`w-full p-3 rounded-lg bg-[rgba(255,255,255,0.1)] border text-[color:var(--lightgreen)] text-[clamp(12px,2.5vw,14px)] focus:outline-none focus:border-[color:var(--lightgreen)] ${
+                                className={`w-full p-3 rounded-lg bg-[rgba(255,255,255,0.1)] border text-[color:var(--lightgreen)] text-base focus:outline-none focus:border-[color:var(--lightgreen)] ${
                                   !hasContactMethod ? 'border-orange-400' : 'border-[rgba(140,198,63,0.3)]'
                                 }`}
                                 placeholder="your.email@example.com"
                               />
                             </div>
                             <div>
-                              <label className={`block text-[clamp(12px,2.5vw,14px)] mb-2 font-medium ${
-                                !hasContactMethod ? 'text-orange-300' : 'text-[color:var(--lightgreen)]'
+                              <label htmlFor="share-tel" className={`block text-base mb-2 font-medium ${
+                                !hasContactMethod ? 'text-orange-900' : 'text-[color:var(--lightgreen)]'
                               }`}>
                                 Phone Number {!userDetails.email && '(required if no email)'}
                               </label>
-                              <input
+                              <input id="share-tel"
                                 type="tel"
                                 value={userDetails.tel}
                                 onChange={(e) => setUserDetails(prev => ({...prev, tel: e.target.value}))}
-                                className={`w-full p-3 rounded-lg bg-[rgba(255,255,255,0.1)] border text-[color:var(--lightgreen)] text-[clamp(12px,2.5vw,14px)] focus:outline-none focus:border-[color:var(--lightgreen)] ${
+                                className={`w-full p-3 rounded-lg bg-[rgba(255,255,255,0.1)] border text-[color:var(--lightgreen)] text-base focus:outline-none focus:border-[color:var(--lightgreen)] ${
                                   !hasContactMethod ? 'border-orange-400' : 'border-[rgba(140,198,63,0.3)]'
                                 }`}
                                 placeholder="+44 ..."
@@ -309,33 +311,33 @@ export default function Share() {
                             </div>
                           </div>
                           {!hasContactMethod && (
-                            <p className="text-orange-300 text-[clamp(11px,2vw,13px)] mt-2 opacity-90">
+                            <p className="text-orange-900 text-base mt-2 opacity-90">
                               ⚠️ Please provide at least one contact method
                             </p>
                           )}
                         </div>
 
                         <div>
-                            <label className="block text-[color:var(--lightgreen)] text-[clamp(12px,2.5vw,14px)] mb-2 font-medium mt-2">
+                            <label htmlFor="share-occupation" className="block text-[color:var(--lightgreen)] text-base mb-2 font-medium mt-2">
                               Occupation (optional)
                             </label>
-                            <input
+                            <input id="share-occupation"
                               type="text"
                               value={userDetails.occupation}
                               onChange={(e) => setUserDetails(prev => ({...prev, occupation: e.target.value}))}
-                              className="w-full p-3 rounded-lg bg-[rgba(255,255,255,0.1)] border border-[rgba(140,198,63,0.3)] text-[color:var(--lightgreen)] text-[clamp(12px,2.5vw,14px)] focus:outline-none focus:border-[color:var(--lightgreen)]"
+                              className="w-full p-3 rounded-lg bg-[rgba(255,255,255,0.1)] border border-[rgba(140,198,63,0.3)] text-[color:var(--lightgreen)] text-base focus:outline-none focus:border-[color:var(--lightgreen)]"
                               placeholder="e.g., Teacher, Farmer, Student"
                             />
                           </div>
                         <div>
-                            <label className="block text-[color:var(--lightgreen)] text-[clamp(12px,2.5vw,14px)] mb-2 font-medium mt-2">
+                            <label htmlFor="share-details" className="block text-[color:var(--lightgreen)] text-base mb-2 font-medium mt-2">
                               More About My Story (optional)
                             </label>
-                            <input
+                            <input id="share-details"
                               type="textarea"
                               value={userDetails.details}
                               onChange={(e) => setUserDetails(prev => ({...prev, details: e.target.value}))}
-                              className="w-full p-3 rounded-lg bg-[rgba(255,255,255,0.1)] border border-[rgba(140,198,63,0.3)] text-[color:var(--lightgreen)] text-[clamp(12px,2.5vw,14px)] focus:outline-none focus:border-[color:var(--lightgreen)]"
+                              className="w-full p-3 rounded-lg bg-[rgba(255,255,255,0.1)] border border-[rgba(140,198,63,0.3)] text-[color:var(--lightgreen)] text-base focus:outline-none focus:border-[color:var(--lightgreen)]"
                               placeholder="Anything you forgot to say in your video?"
                             />
                           </div>
@@ -346,22 +348,22 @@ export default function Share() {
                       <div className="text-center p-4 bg-[rgba(140,198,63,0.1)] rounded-lg border border-[rgba(140,198,63,0.3)]">
                         {submissionError && (
                           <div className="mb-4 p-3 bg-red-500/20 border border-red-500/30 rounded-lg">
-                            <p className="text-red-300 text-[clamp(12px,2.5vw,14px]">
+                            <p role="alert" className="text-red-900 text-base">
                               {submissionError}
                             </p>
                           </div>
                         )}
-                        <p className="text-[color:var(--lightgreen)] text-[clamp(12px,2.5vw,14px)] mb-4 opacity-90">
+                        <p className="text-[color:var(--lightgreen)] text-base mb-4 opacity-90">
                           Ready to submit your information and upload your video?
                         </p>
                         <button
                           onClick={handleSubmitAndUpload}
                           disabled={isSubmitting || (!allConsentsChecked || !requiredDetailsComplete)}
-                          className={`inline-flex items-center gap-2.5 py-3 md:py-4 px-6 md:px-8 rounded-lg no-underline font-semibold text-[clamp(12px,3vw,16px)] transition-all duration-300 ${
+                          className={`inline-flex items-center gap-2.5 py-3 md:py-4 px-6 md:px-8 rounded-lg no-underline font-semibold text-base transition-all duration-300 ${
                             isSubmitting 
-                              ? 'bg-gray-500 text-gray-300 cursor-not-allowed'
+                              ? 'bg-gray-200 text-gray-700 cursor-not-allowed'
                               : (!allConsentsChecked || !requiredDetailsComplete)
-                                ? 'bg-gray-600 text-gray-400 cursor-not-allowed opacity-50'
+                                ? 'bg-gray-200 text-gray-700 cursor-not-allowed'
                                 : 'bg-[color:var(--lightgreen)] text-[color:var(--darkgreen)] hover:bg-[color:var(--darkgreen)] hover:text-[color:var(--lightgreen)] hover:-translate-y-0.5 hover:shadow-[0_5px_15px_rgba(140,198,63,0.3)]'
                           }`}
                         >
@@ -387,14 +389,14 @@ export default function Share() {
                         <p className="text-black text-[clamp(14px,3vw,18px)] font-semibold mb-2">
                           Information Saved Successfully!
                         </p>
-                        <p className="text-black text-[clamp(12px,2.5vw,14px)] opacity-90 mb-4">
+                        <p className="text-black text-base opacity-90 mb-4">
                           Opening Dropbox upload page...
                         </p>
                         <a
                           href="https://www.dropbox.com/request/cjsyirAt7qn6jMBq4Vqm"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2.5 py-2 md:py-3 px-4 md:px-6 rounded-lg no-underline font-medium text-[clamp(12px,2.5vw,14px)] transition-all duration-300 bg-green-600 text-white hover:bg-green-700"
+                          className="inline-flex items-center gap-2.5 py-2 md:py-3 px-4 md:px-6 rounded-lg no-underline font-medium text-base transition-all duration-300 bg-green-600 text-white hover:bg-green-700"
                         >
                           📤 Open Dropbox Upload (if not opened automatically)
                         </a>
@@ -407,20 +409,20 @@ export default function Share() {
                  <div className="mt-8 flex flex-col sm:flex-row gap-3 md:gap-5 justify-center items-center">
                         <a 
                           href="mailto:juliet@climatestorieslibrary.com" 
-                          className="inline-flex items-center gap-2.5 py-3 md:py-4 px-6 md:px-8 rounded-lg no-underline font-semibold text-[clamp(12px,3vw,16px)] transition-all duration-300 bg-[color:var(--lightgreen)] text-[color:var(--darkgreen)] hover:bg-[color:var(--darkgreen)] hover:text-[color:var(--lightgreen)] hover:-translate-y-0.5 hover:shadow-[0_5px_15px_rgba(140,198,63,0.3)]"
+                          className="inline-flex items-center gap-2.5 py-3 md:py-4 px-6 md:px-8 rounded-lg no-underline font-semibold text-base transition-all duration-300 bg-[color:var(--lightgreen)] text-[color:var(--darkgreen)] hover:bg-[color:var(--darkgreen)] hover:text-[color:var(--lightgreen)] hover:-translate-y-0.5 hover:shadow-[0_5px_15px_rgba(140,198,63,0.3)]"
                         >
                           📧 Email
                         </a>
                         <a 
                           className="
-                          inline-flex items-center gap-2.5 py-3 md:py-4 px-6 md:px-8 rounded-lg no-underline font-semibold text-[clamp(12px,3vw,16px)] transition-all duration-300 bg-transparent text-[color:var(--lightgreen)] border-2 border-[color:var(--lightgreen)] hover:bg-[color:var(--lightgreen)] hover:text-[color:var(--darkgreen)] hover:-translate-y-0.5"
+                          inline-flex items-center gap-2.5 py-3 md:py-4 px-6 md:px-8 rounded-lg no-underline font-semibold text-base transition-all duration-300 bg-transparent text-[color:var(--lightgreen)] border-2 border-[color:var(--lightgreen)] hover:bg-[color:var(--lightgreen)] hover:text-[color:var(--darkgreen)] hover:-translate-y-0.5"
                         >
                           📧 WhatsApp: +44 7584 324473
                         </a>
                         <a 
                           target="_blank" 
                           href="https://www.instagram.com/climatestorieslibrary" 
-                          className="inline-flex items-center gap-2.5 py-3 md:py-4 px-6 md:px-8 rounded-lg no-underline font-semibold text-[clamp(12px,3vw,16px)] transition-all duration-300 bg-[color:var(--lightgreen)] text-[color:var(--darkgreen)] hover:bg-[color:var(--darkgreen)] hover:text-[color:var(--lightgreen)] hover:-translate-y-0.5 hover:shadow-[0_5px_15px_rgba(140,198,63,0.3)]"
+                          className="inline-flex items-center gap-2.5 py-3 md:py-4 px-6 md:px-8 rounded-lg no-underline font-semibold text-base transition-all duration-300 bg-[color:var(--lightgreen)] text-[color:var(--darkgreen)] hover:bg-[color:var(--darkgreen)] hover:text-[color:var(--lightgreen)] hover:-translate-y-0.5 hover:shadow-[0_5px_15px_rgba(140,198,63,0.3)]"
                         >
                           📱 Contact on Instagram
                         </a>
