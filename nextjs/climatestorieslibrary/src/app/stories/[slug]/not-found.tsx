@@ -11,7 +11,7 @@ export default function NotFound() {
               Story Not Found
             </h1>
             <p className="text-[color:var(--lightgreen)] mb-6 opacity-75 text-lg">
-              The climate story you're looking for doesn't exist or may have been removed.
+              The climate story you&apos;re looking for doesn&apos;t exist or may have been removed.
             </p>
           </div>
           

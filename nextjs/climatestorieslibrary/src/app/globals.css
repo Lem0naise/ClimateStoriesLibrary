@@ -5,7 +5,9 @@
   --darkgreen: #ffffff;
   --background: #304e25;
   --boxcolor: #ffffff;
-  --foreground: #171717;
+  --foreground: #243422;
+  --line: #d8e3d5;
+  --tint: #eff5ec;
   
   /* Theme Colors */
   --farmer-primary: #4a7c59;
@@ -25,48 +27,35 @@
 body {
   margin: 0;
   background-color: var(--background);
-  font-family: 'SUSE', sans-serif;
-  font-weight: normal;
+  font-family: var(--font-SUSE), sans-serif;
+  color: var(--lightgreen);
   transition: background-color 0.3s ease;
 }
 
 /* Theme Styles */
 .theme-farmer {
-  --lightgreen: var(--farmer-primary);
   --background: var(--farmer-bg);
 }
 
 .theme-drought {
-  --lightgreen: var(--drought-primary);
   --background: var(--drought-bg);
 }
 
 .theme-fire {
-  --lightgreen: var(--fire-primary);
   --background: var(--fire-bg);
 }
 
 .theme-flood {
-  --lightgreen: var(--flood-primary);
   --background: var(--flood-bg);
 }
 
 .theme-community {
-  --lightgreen: var(--community-primary);
   --background: var(--community-bg);
 }
 
 .theme-youth {
-  --lightgreen: var(--youth-primary);
   --background: var(--youth-bg);
 }
-@media screen and (max-width : 330px) {
-  .hide-at-tiny {
-    display: none !important;
-  }
-}
-
-
 /* Custom styling for the main cluster icon container */
 .marker-cluster-custom {
   background-color: #407bc3; /* Your blue color */
@@ -85,4 +74,105 @@ body {
   background: transparent;
   padding: 0;
   margin: 0;
+}
+
+.site-width {
+  width: min(1200px, 100% - 2 * clamp(1rem, 3vw, 2rem));
+  margin-inline: auto;
+}
+
+.page-spacing {
+  padding-block: clamp(1rem, 2.5vw, 2rem);
+}
+
+.surface {
+  background: white;
+  border-radius: 1rem;
+  padding: clamp(1rem, 3vw, 2.25rem);
+  overflow-wrap: anywhere;
+}
+
+.surface p {
+  line-height: 1.6;
+}
+
+.page-title {
+  font-size: clamp(1.625rem, 4vw, 3rem);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 1rem;
+  text-wrap: balance;
+}
+
+.primary-action {
+  display: block;
+  background: var(--lightgreen);
+  color: white;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+}
+
+.primary-action:hover, .primary-action[aria-current] {
+  background: #213a1b;
+}
+
+html {
+  scroll-padding-top: 6rem;
+}
+
+:focus-visible:not(main) {
+  outline: 3px solid #1357ae;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px white;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.editorial-card {
+  display: block;
+  overflow: hidden;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  transition: border-color 150ms;
+}
+
+.editorial-card:hover {
+  border-color: var(--lightgreen);
+}
+
+.editorial-card:hover h2 {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.story-map {
+  height: 300px;
+  transition: height 220ms ease-out;
+}
+
+.story-map:has(button[aria-expanded="true"]) {
+  height: max(300px, 75dvh);
+}
+
+@media (min-width: 768px) {
+  .story-map {
+    height: 400px;
+  }
+
+  .story-map:has(button[aria-expanded="true"]) {
+    height: clamp(440px, 62dvh, 600px);
+  }
 }

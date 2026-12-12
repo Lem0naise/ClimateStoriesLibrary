@@ -5,9 +5,12 @@ const StoriesMapClient = dynamic(() => import("./StoriesMapClient"), { ssr: fals
 
 interface StoriesMapProps {
   stories: Story[];
-  minHeight: number;
 }
 
-export default function StoriesMap({ stories, minHeight }: StoriesMapProps) {
-  return <StoriesMapClient stories={stories} minHeight={minHeight} />;
+export default function StoriesMap({ stories }: StoriesMapProps) {
+  return (
+    <div className="story-map rounded-xl overflow-hidden bg-[var(--tint)] isolate">
+      <StoriesMapClient stories={stories} />
+    </div>
+  )
 }

@@ -23,27 +23,27 @@ export const metadata: Metadata = {
 
 export default function About() {
   return (
-    <div className="min-h-fit pb-[10vh] bg-[color:var(--background)] transition-colors duration-300">
-      <div className="max-w-full md:max-w-[80vw] mx-auto py-4 md:py-10 px-3 md:px-5 text-green-600">
+    <div className="min-h-fit bg-[color:var(--background)] transition-colors duration-300">
+      <div className="site-width page-spacing">
         {/* Merged About + Aims */}
-        <div className="bg-[color:var(--boxcolor)] rounded-[8px] md:rounded-[15px] backdrop-blur-sm border-[3px] md:border-[5px] border-[rgba(140,198,63,0.2)] text-center md:text-left p-4 md:p-10 mb-4 md:mb-8">
+        <div className="surface text-center md:text-left  mb-4 md:mb-8">
           <div className="md:flex md:items-center md:gap-10">
             <div className="flex-1">
-              <h1 className="text-[color:var(--lightgreen)] text-[clamp(24px,6vw,50px)] mb-2 md:mb-5 font-bold text-center md:text-left">
+              <h1 className="text-[color:var(--lightgreen)] page-title font-bold text-center md:text-left">
                 About the Climate Stories Library
               </h1>
-              <p className="text-[color:var(--lightgreen)] text-[clamp(12px,3vw,18px)] leading-relaxed opacity-90 max-w-[700px] mb-4 md:mb-6 mx-auto md:mx-0 text-center md:text-left">
+              <p className="text-[color:var(--lightgreen)] text-base md:text-lg leading-relaxed opacity-90 max-w-[700px] mb-4 md:mb-6 mx-auto md:mx-0 text-center md:text-left">
                 The Climate Stories Library provides a platform for individuals and grassroots groups to share their experiences of the climate and nature crisis, and other intersecting injustices. We believe every voice matters in the climate conversation.
               </p>
               <Link  
                 href="../" 
-                className="inline-block bg-[color:var(--lightgreen)] text-[color:var(--darkgreen)] py-3 md:py-4 px-6 md:px-9 rounded-lg no-underline font-semibold text-[clamp(12px,3vw,18px)] transition-all duration-300 hover:bg-[color:var(--darkgreen)] hover:text-[color:var(--lightgreen)] hover:-translate-y-0.5 hover:shadow-[0_5px_15px_rgba(140,198,63,0.3)] mb-4 md:mb-0"
+                className="inline-block bg-[color:var(--lightgreen)] text-[color:var(--darkgreen)] py-3 md:py-4 px-6 md:px-9 rounded-lg no-underline font-semibold text-base md:text-lg transition-all duration-300 hover:bg-[color:var(--darkgreen)] hover:text-[color:var(--lightgreen)] hover:-translate-y-0.5 hover:shadow-[0_5px_15px_rgba(140,198,63,0.3)] mb-4 md:mb-0"
               >
                 View All Stories
               </Link>
               <Link  
                 href="../connect" 
-                className="ml-8 inline-block bg-[color:var(--lightgreen)] text-[color:var(--darkgreen)] py-3 md:py-4 px-6 md:px-9 rounded-lg no-underline font-semibold text-[clamp(12px,3vw,18px)] transition-all duration-300 hover:bg-[color:var(--darkgreen)] hover:text-[color:var(--lightgreen)] hover:-translate-y-0.5 hover:shadow-[0_5px_15px_rgba(140,198,63,0.3)] mb-4 md:mb-0"
+                className="ml-8 inline-block bg-[color:var(--lightgreen)] text-[color:var(--darkgreen)] py-3 md:py-4 px-6 md:px-9 rounded-lg no-underline font-semibold text-base md:text-lg transition-all duration-300 hover:bg-[color:var(--darkgreen)] hover:text-[color:var(--lightgreen)] hover:-translate-y-0.5 hover:shadow-[0_5px_15px_rgba(140,198,63,0.3)] mb-4 md:mb-0"
               >
                 Connect
               </Link>
@@ -73,12 +73,12 @@ export default function About() {
                 ].map((aim, index) => (
                   <div
                     key={index}
-                    className="bg-[rgba(255,255,255,0.08)] p-4 md:p-6 rounded-lg border border-[rgba(140,198,63,0.2)]"
+                    className="py-2"
                   >
                     <h3 className="text-[color:var(--lightgreen)] text-[clamp(14px,3vw,20px)] mb-2 md:mb-3 font-semibold">
                       {aim.title}
                     </h3>
-                    <p className="text-[color:var(--lightgreen)] text-[clamp(12px,2.5vw,16px)] leading-relaxed opacity-90">
+                    <p className="text-[color:var(--lightgreen)] text-base leading-relaxed opacity-90">
                       {aim.desc}
                     </p>
                   </div>
@@ -90,17 +90,17 @@ export default function About() {
 
         
 
-        <div className="bg-[color:var(--boxcolor)] rounded-[8px] md:rounded-[15px] backdrop-blur-sm border-[3px] md:border-[5px] border-[rgba(140,198,63,0.2)] p-4 md:p-9 mb-4 md:mb-8">
+        <div className="surface mb-4 md:mb-8">
           <h2 className="text-[color:var(--lightgreen)] text-[clamp(18px,4vw,32px)] mb-4 md:mb-6 font-bold">
             Why Focus on Climate?
           </h2>
-          <p className="text-[color:var(--lightgreen)] text-[clamp(12px,2.5vw,16px)] leading-relaxed opacity-90 mb-4">
+          <p className="text-[color:var(--lightgreen)] text-base leading-relaxed opacity-90 mb-4">
             We see the climate crisis as just one of many symptoms of a current way
             of being, particularly by a global minority. A way of being in the
             world that has also caused, and is causing, other forms of social and environmental
             injustice.
           </p>
-          <p className="text-[color:var(--lightgreen)] text-[clamp(12px,2.5vw,16px)] leading-relaxed opacity-90">
+          <p className="text-[color:var(--lightgreen)] text-base leading-relaxed opacity-90">
             As part of wider forms of unfair disadvantage, the climate crisis is
             one of the symptoms that affects all of us but in different ways. It
             connects us globally and, in doing so, it is an issue that can be used
@@ -110,18 +110,18 @@ export default function About() {
           </p>
         </div>
 
-        <div className="bg-[color:var(--boxcolor)] rounded-[8px] md:rounded-[15px] backdrop-blur-sm border-[3px] md:border-[5px] border-[rgba(140,198,63,0.2)] p-4 md:p-9 mb-4 md:mb-8">
+        <div className="surface mb-4 md:mb-8">
           <h2 className="text-[color:var(--lightgreen)] text-[clamp(18px,4vw,32px)] mb-4 md:mb-6 font-bold">
             Meet the Team
           </h2>
-          <p className="text-[color:var(--lightgreen)] text-[clamp(12px,2.5vw,16px)] leading-relaxed opacity-90 mb-4 md:mb-6">
+          <p className="text-[color:var(--lightgreen)] text-base leading-relaxed opacity-90 mb-4 md:mb-6">
             We are a small team of teachers and scientists who care about
             communicating the reality of the climate and nature crisis as a social
             justice issue.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-            <div className="bg-[rgba(255,255,255,0.08)] p-4 md:p-6 rounded-lg border border-[rgba(140,198,63,0.2)]">
+            <div className="py-2">
               <div className="flex flex-col sm:flex-row items-center sm:items-start mb-4">
                 <Image
                   src="/imgs/p1.webp"
@@ -134,7 +134,7 @@ export default function About() {
                   <h3 className="text-[color:var(--lightgreen)] text-[clamp(16px,3.5vw,24px)] mb-2 font-semibold">
                     Juliet Nolan
                   </h3>
-                  <p className="text-[color:var(--lightgreen)] text-[clamp(11px,2.2vw,14px)] leading-relaxed opacity-90">
+                  <p className="text-[color:var(--lightgreen)] text-base leading-relaxed opacity-90">
                     Juliet is a Geographer turned Primary School teacher, with time
                     spent as a children&apos;s book editor along the way. She
                     believes in the power of storytelling and art to spark empathy
@@ -160,7 +160,7 @@ export default function About() {
               </div>
             </div>
 
-            <div className="bg-[rgba(255,255,255,0.08)] p-4 md:p-6 rounded-lg border border-[rgba(140,198,63,0.2)]">
+            <div className="py-2">
               <div className="flex flex-col sm:flex-row items-center sm:items-start mb-4">
                 <Image
                   src="/imgs/p2.webp"
@@ -173,7 +173,7 @@ export default function About() {
                   <h3 className="text-[color:var(--lightgreen)] text-[clamp(16px,3.5vw,24px)] mb-2 font-semibold">
                     Jennie Lord
                   </h3>
-                  <p className="text-[color:var(--lightgreen)] text-[clamp(11px,2.2vw,14px)] leading-relaxed opacity-90">
+                  <p className="text-[color:var(--lightgreen)] text-base leading-relaxed opacity-90">
                     Jennie is an ecologist, working at a global health institute.
                     She is amid trying to (un)(re)learn about what it means to be
                     a scientist &apos;in&apos;, instead of &apos;outside&apos;
@@ -193,54 +193,54 @@ export default function About() {
           </div>
         </div>
 
-<section className="bg-[color:var(--boxcolor)] rounded-[8px] md:rounded-[15px] backdrop-blur-sm border-[3px] md:border-[5px] border-[rgba(140,198,63,0.2)] p-4 md:p-9 mb-4 md:mb-8">
+<section className="surface mb-4 md:mb-8">
           <h2 className="text-[color:var(--lightgreen)] text-[clamp(18px,4vw,32px)] mb-4 md:mb-6 font-bold">
             Future Developments
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-            <div className="bg-[rgba(255,255,255,0.08)] p-4 md:p-6 rounded-lg border border-[rgba(140,198,63,0.2)]">
+            <div className="py-2">
               <h3 className="text-[color:var(--lightgreen)] text-[clamp(14px,3vw,20px)] mb-2 md:mb-3 font-semibold">
                 Artistic Responses
               </h3>
-              <p className="text-[color:var(--lightgreen)] text-[clamp(12px,2.5vw,16px)] leading-relaxed opacity-90">
+              <p className="text-[color:var(--lightgreen)] text-base leading-relaxed opacity-90">
                 Create a platform of artistic responses to the stories, making art
                 which in itself further raises awareness of the reality of how the
                 climate crisis is interwoven with other social inequities.
               </p>
             </div>
-            <div className="bg-[rgba(255,255,255,0.08)] p-4 md:p-6 rounded-lg border border-[rgba(140,198,63,0.2)]">
+            <div className="py-2">
               <h3 className="text-[color:var(--lightgreen)] text-[clamp(14px,3vw,20px)] mb-2 md:mb-3 font-semibold">
                 Grassroots Address Book
               </h3>
-              <p className="text-[color:var(--lightgreen)] text-[clamp(12px,2.5vw,16px)] leading-relaxed opacity-90">
+              <p className="text-[color:var(--lightgreen)] text-base leading-relaxed opacity-90">
                 A platform to connect grassroots climate and activist organisations with each other.
               </p>
             </div>
-            <div className="bg-[rgba(255,255,255,0.08)] p-4 md:p-6 rounded-lg border border-[rgba(140,198,63,0.2)]">
+            <div className="py-2">
               <h3 className="text-[color:var(--lightgreen)] text-[clamp(14px,3vw,20px)] mb-2 md:mb-3 font-semibold">
                 Research & Activism
               </h3>
-              <p className="text-[color:var(--lightgreen)] text-[clamp(12px,2.5vw,16px)] leading-relaxed opacity-90">
+              <p className="text-[color:var(--lightgreen)] text-base leading-relaxed opacity-90">
                 Lead to the co-creation of research and activism surrounding issues
                 of social and environmental justice.
               </p>
             </div>
-            <div className="bg-[rgba(255,255,255,0.08)] p-4 md:p-6 rounded-lg border border-[rgba(140,198,63,0.2)]">
+            <div className="py-2">
               <h3 className="text-[color:var(--lightgreen)] text-[clamp(14px,3vw,20px)] mb-2 md:mb-3 font-semibold">
                 Contact a Politician
               </h3>
-              <p className="text-[color:var(--lightgreen)] text-[clamp(12px,2.5vw,16px)] leading-relaxed opacity-90">
+              <p className="text-[color:var(--lightgreen)] text-base leading-relaxed opacity-90">
                 Videos could be curated into a format ready to send to politicians and businesses to raise awareness.
               </p>
             </div>
           </div>
         </section>
 
-        <div className="bg-[color:var(--boxcolor)] rounded-[8px] md:rounded-[15px] backdrop-blur-sm border-[3px] md:border-[5px] border-[rgba(140,198,63,0.2)] p-4 md:p-9 mb-4 md:mb-8">
+        <div className="surface mb-4 md:mb-8">
           <h2 className="text-[color:var(--lightgreen)] text-[clamp(18px,4vw,32px)] mb-4 md:mb-6 font-bold">
             Advisory Group
           </h2>
-          <p className="text-[color:var(--lightgreen)] text-[clamp(12px,2.5vw,16px)] leading-relaxed opacity-90 mb-4">
+          <p className="text-[color:var(--lightgreen)] text-base leading-relaxed opacity-90 mb-4">
             An advisory group of individuals from countries on the frontlines of
             the climate crisis is helping us shape this project so that it is as
             useful as possible to as many people as possible. The eventual aim is
@@ -253,22 +253,22 @@ export default function About() {
          <GlobalAdvisors/>
 
 
-          <p className="text-[color:var(--lightgreen)] text-[clamp(12px,2.5vw,16px)] leading-relaxed opacity-90 mb-4 mt-4">
+          <p className="text-[color:var(--lightgreen)] text-base leading-relaxed opacity-90 mb-4 mt-4">
             We also maintain a list of Grassroots Groups:
           </p>
           <Link  
                 href="../connect" 
-                className="inline-block bg-[color:var(--lightgreen)] text-[color:var(--darkgreen)] py-3 md:py-4 px-6 md:px-9 rounded-lg no-underline font-semibold text-[clamp(12px,3vw,18px)] transition-all duration-300 hover:bg-[color:var(--darkgreen)] hover:text-[color:var(--lightgreen)] hover:-translate-y-0.5 hover:shadow-[0_5px_15px_rgba(140,198,63,0.3)] mb-4"
+                className="inline-block bg-[color:var(--lightgreen)] text-[color:var(--darkgreen)] py-3 md:py-4 px-6 md:px-9 rounded-lg no-underline font-semibold text-base md:text-lg transition-all duration-300 hover:bg-[color:var(--darkgreen)] hover:text-[color:var(--lightgreen)] hover:-translate-y-0.5 hover:shadow-[0_5px_15px_rgba(140,198,63,0.3)] mb-4"
               >
                 View Grassroots Groups
           </Link>
         </div>
 
-        <section className="bg-[color:var(--boxcolor)] rounded-[8px] md:rounded-[15px] backdrop-blur-sm border-[3px] md:border-[5px] border-[rgba(140,198,63,0.2)] text-left p-4 md:p-9 mb-4 md:mb-8">
+        <section className="surface text-left  mb-4 md:mb-8">
           <h2 className="text-[color:var(--lightgreen)] text-[clamp(18px,4vw,32px)] mb-4 md:mb-6 font-bold">
             Contact Us
           </h2>
-          <p className="text-[color:var(--lightgreen)] text-[clamp(12px,2.5vw,16px)] leading-relaxed opacity-90">
+          <p className="text-[color:var(--lightgreen)] text-base leading-relaxed opacity-90">
             Contact us by email at{" "}
             <a
               href="mailto:juliet@climatestorieslibrary.com"
@@ -279,11 +279,11 @@ export default function About() {
           </p>
         </section>
 
-        <section className="bg-[color:var(--boxcolor)] rounded-[8px] md:rounded-[15px] backdrop-blur-sm border-[3px] md:border-[5px] border-[rgba(140,198,63,0.2)] p-4 md:p-9">
+        <section className="surface">
           <h2 className="text-[color:var(--lightgreen)] text-[clamp(18px,4vw,32px)] mb-4 md:mb-6 font-bold">
             Website Development
           </h2>
-          <p className="text-[color:var(--lightgreen)] text-[clamp(12px,2.5vw,16px)] leading-relaxed opacity-90 mb-4">
+          <p className="text-[color:var(--lightgreen)] text-base leading-relaxed opacity-90 mb-4">
             This website was designed and built by{" "}
             <a
               href="https://indigo.spot"

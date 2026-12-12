@@ -42,10 +42,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${suseFont.variable} ${suseFont.variable} antialiased`}
+        className={`${suseFont.variable} flex min-h-dvh flex-col antialiased`}
       >
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:z-[1200] focus:bg-white focus:p-4">Skip to content</a>
         <Navigation />
-        {children}
+        <main id="main" tabIndex={-1} className="flex-1">{children}</main>
         <Footer />
       </body>
     </html>

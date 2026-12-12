@@ -1510,7 +1510,7 @@ new Compressor(file, {
                       <li>• You may be violating data protection obligations</li>
                     </ul>
                     <p className="text-red-900 font-semibold">
-                      Type "DELETE CONSENT RECORDS" to confirm:
+                      Type &quot;DELETE CONSENT RECORDS&quot; to confirm:
                     </p>
                   </div>
                   <input

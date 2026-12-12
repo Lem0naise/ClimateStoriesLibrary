@@ -11,7 +11,7 @@ export default function NotFound() {
               News Article Not Found
             </h1>
             <p className="text-[color:var(--lightgreen)] mb-6 opacity-75 text-lg">
-              The article you're looking for doesn't exist or may have been removed.
+              The article you&apos;re looking for doesn&apos;t exist or may have been removed.
             </p>
           </div>
           

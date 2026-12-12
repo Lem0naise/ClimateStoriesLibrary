@@ -1,87 +1,39 @@
-import { getYouTubeVideoId } from "@/utils/getYoutubeVideoId";
-import { generateSlug } from "@/utils/useSupabase";
-import Link from "next/link";
+import Link from 'next/link'
+import { getYouTubeVideoId } from '@/utils/getYoutubeVideoId'
+import { generateSlug, type Story } from '@/utils/useSupabase'
 
-// Helper function to format date from YYYY-MM-DD to "DD MMM YYYY"
-function formatDate(dateString: string): string {
-  const date = new Date(dateString);
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const day = date.getDate();
-  const month = months[date.getMonth()];
-  const year = date.getFullYear();
-  return `${day} ${month} ${year}`;
-}
+const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' })
 
-interface StoryCardProps {
-  id: string;
-  title: string;
-  description: string;
-  tags: string;
-  youtubeUrl?: string;
-  country?: string;
-  region?: string;
-  continent?: string;
-  storyDate?: string;
-}
-
-
-export default function StoryCard({ id, title, description, tags, youtubeUrl, country, region, continent, storyDate }: StoryCardProps) {
-  const videoId = youtubeUrl ? getYouTubeVideoId(youtubeUrl) : null;
-  const slug = generateSlug(title);
+export default function StoryCard({ story, priority }: { story: Story, priority: boolean }) {
+  const video = story.youtube_url && getYouTubeVideoId(story.youtube_url)
+  const topics = story.tags?.length ? story.tags.map(tag => tag.name) : [story.classification].filter(Boolean)
 
   return (
-    <Link href={`/stories/${slug}`} className="block">
-      <div className="bg-[rgba(255,255,255,0.08)] rounded-xl border border-[rgba(140,198,63,0.2)] transition-all duration-300 overflow-hidden cursor-pointer hover:bg-[rgba(255,255,255,0.12)] hover:-translate-y-0.5 hover:shadow-[0_5px_20px_rgba(140,198,63,0.15)]">
-      <div className="w-full h-[180px] bg-gradient-to-br from-[rgba(140,198,63,0.3)] to-[rgba(140,198,63,0.1)] flex items-center justify-center relative border-b border-[rgba(140,198,63,0.2)] md:h-[150px] max-[580px]:h-[120px]">
-        {/* Location Badge */}
-        {(region || country || continent) && (
-          <div className="absolute top-3 left-3 bg-[rgba(0,0,0,0.7)] backdrop-blur-sm rounded-lg px-3 py-1.5 text-white z-10">
-            <div className="text-[clamp(11px,1vw,13px)] font-semibold">
-
-              {country && <span className="block">{country}</span>}
-              {continent && <span className="block text-[clamp(9px,0.8vw,11px)] opacity-90">{continent}</span>}
-            </div>
-          </div>
-        )}
-        
-        {videoId ? (
-          <div className="relative w-full h-full">
-            <img 
-              src={`https://img.youtube.com/vi/${videoId}/hqdefault.jpg`}
-              alt={`${title} video thumbnail`}
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-[50px] h-[50px] bg-[rgba(255,255,255,0.9)] rounded-full flex items-center justify-center text-xl text-[color:var(--lightgreen)] transition-all duration-300 shadow-[0_3px_15px_rgba(0,0,0,0.2)] hover:scale-110 hover:bg-white max-[580px]:w-[40px] max-[580px]:h-[40px] max-[580px]:text-base">
-                ▶
-              </div>
-            </div>
-          </div>
-        ) : (
-          <div className="w-[50px] h-[50px] bg-[rgba(255,255,255,0.9)] rounded-full flex items-center justify-center text-xl text-[color:var(--lightgreen)] transition-all duration-300 shadow-[0_3px_15px_rgba(0,0,0,0.2)] hover:scale-110 hover:bg-white max-[580px]:w-[40px] max-[580px]:h-[40px] max-[580px]:text-base">
-            ▶!
-          </div>
-        )}
-      </div>
-      <div className="p-5">
-        <div className="flex items-start justify-between mb-2">
-          <h4 className="text-[color:var(--lightgreen)] text-[clamp(14px,1.2vw,16px)] font-semibold flex-1 pr-2">
-            {title}
-          </h4>
-          {(storyDate) && (
-            <div className="text-right text-[clamp(10px,0.9vw,12px)] opacity-70 min-w-fit mt-2">
-              <div className="font-medium text-[color:var(--lightgreen)]">{formatDate(storyDate)}</div>
-            </div>
+    <Link href={'/stories/' + generateSlug(story.title)} className="editorial-card">
+      {video && (
+        <div className="relative aspect-video bg-[var(--tint)]">
+          <img src={'https://img.youtube.com/vi/' + video + '/hqdefault.jpg'} alt=""
+            loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'auto'}
+            className="absolute inset-0 size-full object-cover" />
+          <svg viewBox="0 0 48 48" aria-hidden="true" className="absolute inset-0 m-auto size-11">
+            <circle cx="24" cy="24" r="23" fill="white" opacity=".92" />
+            <path d="M19 14L34 24L19 34Z" fill="currentColor" />
+          </svg>
+        </div>
+      )}
+      <div className="p-4 space-y-3">
+        <div className="flex flex-wrap justify-between gap-1 text-sm text-[#52604f]">
+          <span>{[story.region, story.country, story.continent].filter(Boolean).join(', ')}</span>
+          {story.story_date && !isNaN(Date.parse(story.story_date)) && (
+            <time dateTime={story.story_date}>{date.format(new Date(story.story_date))}</time>
           )}
         </div>
-        <p className="text-[clamp(12px,1vw,14px)] leading-snug opacity-85 mb-3 line-clamp-3 overflow-hidden">
-          {description}
-        </p>
-        <span className="inline-block bg-[rgba(140,198,63,0.2)] text-[color:var(--lightgreen)] py-1 px-2 rounded-md text-[clamp(10px,0.9vw,12px)] font-medium">
-          {tags}
-        </span>
+        <h2 className="font-bold text-xl leading-tight">{story.title}</h2>
+        <p className="line-clamp-3 text-[var(--foreground)]">{story.description}</p>
+        <div className="flex flex-wrap gap-1">
+          {topics.map(topic => <span key={topic} className="rounded-md bg-[var(--tint)] px-2 py-1 text-sm">{topic}</span>)}
+        </div>
       </div>
-    </div>
     </Link>
-  );
+  )
 }

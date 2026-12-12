@@ -86,8 +86,8 @@ const getYoutubeLinkUrl = (url : string) => {
   if (loading) {
     return (
       <div className="min-h-screen bg-[color:var(--background)] flex items-center justify-center py-4 sm:py-10">
-        <div className="max-w-5xl mx-auto px-3 sm:px-6 w-full">
-          <div className="bg-[color:var(--boxcolor)] rounded-[8px] sm:rounded-[15px] backdrop-blur-sm border-[3px] sm:border-[5px] border-[rgba(140,198,63,0.2)] p-4 sm:p-8 animate-pulse">
+        <div className="site-width w-full">
+          <div className="surface animate-pulse">
             <div className="h-8 bg-[rgba(140,198,63,0.3)] rounded mb-4"></div>
             <div className="h-4 bg-[rgba(140,198,63,0.2)] rounded mb-2"></div>
             <div className="h-4 bg-[rgba(140,198,63,0.2)] rounded mb-6 w-3/4"></div>
@@ -101,13 +101,13 @@ const getYoutubeLinkUrl = (url : string) => {
   if (error || !story) {
     return (
       <div className="min-h-screen bg-[color:var(--background)] flex items-center justify-center py-4 sm:py-10">
-        <div className="max-w-5xl mx-auto px-3 sm:px-6 text-center w-full">
-          <div className="bg-[color:var(--boxcolor)] rounded-[8px] sm:rounded-[15px] backdrop-blur-sm border-[3px] sm:border-[5px] border-[rgba(140,198,63,0.2)] p-4 sm:p-8">
+        <div className="site-width text-center w-full">
+          <div className="surface">
             <h1 className="text-[color:var(--lightgreen)] text-3xl font-bold mb-4">
               {error || 'Story Not Found'}
             </h1>
             <p className="text-[color:var(--lightgreen)] mb-6 opacity-75">
-              The story you're looking for doesn't exist or has been removed.
+              The story you&apos;re looking for doesn&apos;t exist or has been removed.
             </p>
             <Link 
               href="/" 
@@ -126,9 +126,9 @@ const getYoutubeLinkUrl = (url : string) => {
 
   return (
     <div className="min-h-screen bg-[color:var(--background)] py-4 sm:py-10">
-      <div className="max-w-5xl mx-auto px-3 sm:px-6">
+      <div className="site-width">
         {/* Story Content */}
-        <div className="bg-[color:var(--boxcolor)] rounded-[8px] sm:rounded-[15px] backdrop-blur-sm border-[3px] sm:border-[5px] border-[rgba(140,198,63,0.2)] p-4 sm:p-8">
+        <div className="surface">
 
           {/* Header */}
           <div className="mb-4 sm:mb-6">
@@ -210,7 +210,7 @@ const getYoutubeLinkUrl = (url : string) => {
           )}
 
           {/* Story Description */}
-          <div className="prose prose-lg max-w-none">
+          <div className="prose prose-lg max-w-[72ch] mx-auto">
             <div className="text-[color:var(--lightgreen)] leading-relaxed text-[clamp(14px,1.2vw,18px)] opacity-90">
               {story.description && (<p className="mb-3 sm:mb-4" dangerouslySetInnerHTML={{__html: linkify(story.description)}}/>
               )}
