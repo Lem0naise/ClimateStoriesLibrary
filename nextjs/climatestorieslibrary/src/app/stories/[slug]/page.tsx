@@ -1,45 +1,30 @@
-"use client";
+import { cache } from 'react'
+import { notFound } from 'next/navigation'
+import Link from 'next/link'
+import CopyLink from '@/components/CopyLink'
+import LinkedText from '@/components/LinkedText'
+import { metadataFor, origin } from '@/utils/seo'
+import { fetchStoryBySlug } from '@/utils/useSupabase'
+import { getYouTubeVideoId } from '@/utils/getYoutubeVideoId'
 
-import { useEffect, useState } from 'react';
-import { useParams } from 'next/navigation';
-import { notFound } from 'next/navigation';
-import Image from 'next/image';
-import Link from 'next/link';
-import { fetchStoryBySlug, Story } from '@/utils/useSupabase';
-import { getYouTubeVideoId } from '@/utils/getYoutubeVideoId';
+type Props = { params: Promise<{ slug: string }> }
 
-export default function StoryPage() {
-  const params = useParams();
-  const slug = params.slug as string;
-  const [story, setStory] = useState<Story | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+const load = cache(async (slug: string) => {
+  const item = await fetchStoryBySlug(slug)
+  if (!item) notFound()
+  return item
+})
 
-  useEffect(() => {
-    const loadStory = async () => {
-      if (!slug) return;
-      
-      setLoading(true);
-      setError(null);
-      
-      try {
-        const fetchedStory = await fetchStoryBySlug(slug);
-        if (fetchedStory) {
-          setStory(fetchedStory);
-        } else {
-          notFound();
-        }
-      } catch (err) {
-        console.error('Error loading story:', err);
-        setError('Failed to load story');
-      } finally {
-        setLoading(false);
-      }
-    };
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params
+  const item = await load(slug)
+  return metadataFor('/stories/' + slug, item.title || 'Climate Stories Library', item.description || '', item.created_at)
+}
 
-    loadStory();
-  }, [slug]);
-
+export default async function Page({ params }: Props) {
+  const { slug } = await params
+  const url = origin + '/stories/' + slug
+  const story = await load(slug)
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     return date.toLocaleDateString('en-US', {
@@ -49,22 +34,10 @@ export default function StoryPage() {
     });
   };
 
-  function linkify(text: string) {
-    // Regex for URLs (http(s):// or www.)
-    const urlRegex = /(\bhttps?:\/\/[^\s<]+|\bwww\.[^\s<]+)/gi;
-    return text.replace(urlRegex, (url) => {
-      let href = url;
-      if (!href.startsWith('http')) {
-        href = 'https://' + href;
-      }
-      return `<a href="${href}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; font-weight: bold;)">${url}</a>`;
-  });
-}
-
   const getYoutubeEmbedUrl = (url: string) => {
     const videoId = getYouTubeVideoId(url);
     if (!videoId) return null;
-    
+
     const params = new URLSearchParams({
       'rel': '0',                 // Don't show related videos at the end
       'cc_load_policy': '1',      // Force captions on
@@ -83,44 +56,6 @@ const getYoutubeLinkUrl = (url : string) => {
   return `https://www.youtube.com/watch?${params.toString()}`;
 }
 
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-[color:var(--background)] flex items-center justify-center py-4 sm:py-10">
-        <div className="site-width w-full">
-          <div className="surface animate-pulse">
-            <div className="h-8 bg-[rgba(140,198,63,0.3)] rounded mb-4"></div>
-            <div className="h-4 bg-[rgba(140,198,63,0.2)] rounded mb-2"></div>
-            <div className="h-4 bg-[rgba(140,198,63,0.2)] rounded mb-6 w-3/4"></div>
-            <div className="aspect-video bg-[rgba(140,198,63,0.3)] rounded"></div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (error || !story) {
-    return (
-      <div className="min-h-screen bg-[color:var(--background)] flex items-center justify-center py-4 sm:py-10">
-        <div className="site-width text-center w-full">
-          <div className="surface">
-            <h1 className="text-[color:var(--lightgreen)] text-3xl font-bold mb-4">
-              {error || 'Story Not Found'}
-            </h1>
-            <p className="text-[color:var(--lightgreen)] mb-6 opacity-75">
-              The story you&apos;re looking for doesn&apos;t exist or has been removed.
-            </p>
-            <Link 
-              href="/" 
-              className="inline-block bg-[color:var(--lightgreen)] text-[color:var(--darkgreen)] py-3 px-6 rounded-lg font-semibold hover:bg-[color:var(--darkgreen)] hover:text-[color:var(--lightgreen)] transition-all duration-300"
-            >
-              Back to Stories
-            </Link>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
   const youtubeEmbedUrl = getYoutubeEmbedUrl(story.youtube_url);
   const youtubeWatchUrl = getYoutubeLinkUrl(story.youtube_url);
 
@@ -135,7 +70,7 @@ const getYoutubeLinkUrl = (url : string) => {
             <h1 className="text-[color:var(--lightgreen)] text-[clamp(24px,6vw,42px)] font-bold mb-3 sm:mb-4 leading-tight">
               {story.title}
             </h1>
-            
+
             {/* Video Section - Moved up for both mobile and desktop */}
             {youtubeEmbedUrl && (
               <div className="mb-4 sm:mb-6">
@@ -152,7 +87,7 @@ const getYoutubeLinkUrl = (url : string) => {
                 </div>
               </div>
             )}
-            
+
             {/* Metadata */}
             <div className="flex flex-wrap gap-2 sm:gap-4 text-[color:var(--lightgreen)] opacity-75 mb-3 sm:mb-4 text-sm sm:text-base">
               {(story.region || story.country || story.continent) && (
@@ -168,7 +103,7 @@ const getYoutubeLinkUrl = (url : string) => {
                   {story.region && !story.country && story.region}
                 </div>
               )}
-              
+
               {story.story_date && (
                 <div className="flex items-center">
                   <svg className="w-3 h-3 sm:w-4 sm:h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -183,8 +118,8 @@ const getYoutubeLinkUrl = (url : string) => {
             {story.tags && story.tags.length > 0 && (
               <div className="flex flex-wrap gap-1 sm:gap-2 mb-4 sm:mb-6">
                 {story.tags.map((tag) => (
-                  <span 
-                    key={tag.id} 
+                  <span
+                    key={tag.id}
                     className="bg-[rgba(140,198,63,0.2)] text-[color:var(--lightgreen)] px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm border border-[rgba(140,198,63,0.3)]"
                   >
                     {tag.name}
@@ -202,7 +137,7 @@ const getYoutubeLinkUrl = (url : string) => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 <p className="text-[color:var(--lightgreen)] text-xs sm:text-sm opacity-75">
-                  <strong> English captions may be available for this video</strong>. 
+                  <strong> English captions may be available for this video</strong>.
                   Click the CC button in the video player and use auto-translate if needed. If you cannot see captions, you can <a className='underline text-black' href={youtubeWatchUrl}>view the video on YouTube here</a>.
                 </p>
               </div>
@@ -212,12 +147,12 @@ const getYoutubeLinkUrl = (url : string) => {
           {/* Story Description */}
           <div className="prose prose-lg max-w-[72ch] mx-auto">
             <div className="text-[color:var(--lightgreen)] leading-relaxed text-[clamp(14px,1.2vw,18px)] opacity-90">
-              {story.description && (<p className="mb-3 sm:mb-4" dangerouslySetInnerHTML={{__html: linkify(story.description)}}/>
+              {story.description && (<p className="mb-3 sm:mb-4" ><LinkedText text={story.description} /></p>
               )}
-            
-              
+
+
               <p className="text-xs sm:text-sm opacity-75">
-                This story is part of the Climate Stories Library, a platform for individuals and 
+                This story is part of the Climate Stories Library, a platform for individuals and
                 grassroots groups to share their experiences of the climate and nature crisis.
               </p>
             </div>
@@ -230,7 +165,7 @@ const getYoutubeLinkUrl = (url : string) => {
             </h3>
             <div className="flex flex-wrap gap-2 sm:gap-3">
               <a
-                href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(story.title)}&url=${encodeURIComponent(window.location.href)}`}
+                href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(story.title)}&url=${encodeURIComponent(url)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-[rgba(140,198,63,0.2)] text-[color:var(--lightgreen)] px-3 sm:px-4 py-2 rounded-lg hover:bg-[rgba(140,198,63,0.3)] transition-colors duration-300 text-xs sm:text-sm"
@@ -238,7 +173,7 @@ const getYoutubeLinkUrl = (url : string) => {
                 Share on Twitter
               </a>
               <a
-                href={`https://bsky.app/intent/compose?text=${encodeURIComponent(`${story.title} ${window.location.href}`)}`}
+                href={`https://bsky.app/intent/compose?text=${encodeURIComponent(`${story.title} ${url}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-[rgba(140,198,63,0.2)] text-[color:var(--lightgreen)] px-3 sm:px-4 py-2 rounded-lg hover:bg-[rgba(140,198,63,0.3)] transition-colors duration-300 text-xs sm:text-sm"
@@ -246,26 +181,21 @@ const getYoutubeLinkUrl = (url : string) => {
                 Share on Bluesky
               </a>
               <a
-                href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`}
+                href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-[rgba(140,198,63,0.2)] text-[color:var(--lightgreen)] px-3 sm:px-4 py-2 rounded-lg hover:bg-[rgba(140,198,63,0.3)] transition-colors duration-300 text-xs sm:text-sm"
               >
                 Share on Facebook
               </a>
-              <button
-                onClick={() => navigator.clipboard.writeText(window.location.href)}
-                className="cursor-pointer bg-[rgba(140,198,63,0.2)] text-[color:var(--lightgreen)] px-3 sm:px-4 py-2 rounded-lg hover:bg-[rgba(140,198,63,0.3)] transition-colors duration-300 text-xs sm:text-sm"
-              >
-                Copy Link
-              </button>
+              <CopyLink url={url} />
             </div>
           </div>
 
           {/* Call to Action */}
           <div className="mt-6 sm:mt-8 text-center">
-            <Link 
-              href="/" 
+            <Link
+              href="/"
               className="inline-block bg-[color:var(--lightgreen)] text-[color:var(--darkgreen)] py-3 sm:py-4 px-6 sm:px-8 rounded-lg font-semibold text-base sm:text-lg hover:bg-[color:var(--darkgreen)] hover:text-[color:var(--lightgreen)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_5px_15px_rgba(140,198,63,0.3)]"
             >
               Back To Stories

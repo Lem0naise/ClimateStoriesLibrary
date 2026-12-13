@@ -138,49 +138,14 @@ export function generateSlug(title: string): string {
     .replace(/(^-|-$)/g, '');
 }
 
-// Fetch a story by slug (title-based) and fallback to ID
 export async function fetchStoryBySlug(slug: string): Promise<Story | null> {
-  try {
-
-    // Try to find by matching the slug generated from title
-    const { data, error } = await supabase
-      .from('stories')
-      .select(`
-        *,
-        story_tags(
-          tags(*)
-        )
-      `);
-
-    if (error) {
-      console.error('Error fetching stories for slug match:', error);
-      return null;
-    }
-
-    if (!data) {
-      return null;
-    }
-
-    // Find story with matching slug
-    const matchingStory = data.find(story => 
-      generateSlug(story.title) === slug
-    );
-
-    if (!matchingStory) {
-      return null;
-    }
-
-    // Transform the data to include tags array
-    const storyWithTags = {
-      ...matchingStory,
-      tags: matchingStory.story_tags?.map((st: any) => st.tags).filter(Boolean) || []
-    };
-
-    return storyWithTags;
-  } catch (error) {
-    console.error('Error fetching story by slug:', error);
-    return null;
-  }
+  const id = (await fetchPublicSlugs('stories')).get(slug)
+  if (!id) return null
+  const { data, error } = await supabase.from('stories')
+    .select('*, story_tags(tags(*))').eq('id', id).maybeSingle()
+  if (error) throw error
+  if (!data) return null
+  return { ...data, tags: data.story_tags.map((row: { tags: Tag | null }) => row.tags).filter(Boolean) }
 }
 
 // Fetch stories by tag names
@@ -831,33 +796,13 @@ export async function fetchBlogPostById(id: string): Promise<BlogPost | null> {
   }
 }
 
-// Fetch a blog post by slug (title-based)
 export async function fetchBlogPostBySlug(slug: string): Promise<BlogPost | null> {
-  try {
-    // Fetch all blog posts and find the one with matching slug
-    const { data, error } = await supabase
-      .from('blog_posts')
-      .select('*');
-
-    if (error) {
-      console.error('Error fetching blog posts:', error);
-      return null;
-    }
-
-    if (!data) {
-      return null;
-    }
-
-    // Find blog post with matching slug
-    const matchingPost = data.find(post => 
-      generateSlug(post.title || '') === slug
-    );
-
-    return matchingPost || null;
-  } catch (error) {
-    console.error('Error fetching blog post by slug:', error);
-    return null;
-  }
+  const id = (await fetchPublicSlugs('blog_posts')).get(slug)
+  if (!id) return null
+  const { data, error } = await supabase.from('blog_posts')
+    .select('id, title, content, created_at').eq('id', id).maybeSingle()
+  if (error) throw error
+  return data
 }
 
 // Create a new blog post
@@ -1189,5 +1134,25 @@ export async function getTeachingResourceById(id: string): Promise<TeachingResou
   } catch (error) {
     console.error('Error fetching teaching resource:', error);
     return null;
+  }
+}
+
+export async function fetchPublicSlugs(table: 'stories' | 'blog_posts') {
+  const entries = new Map<string, string>()
+  const size = 500
+  let offset = 0
+  while (true) {
+    const { data, error } = await supabase.from(table)
+      .select('id, title')
+      .order('id')
+      .range(offset, offset + size - 1)
+    if (error) throw error
+
+    for (const row of data) {
+      const slug = generateSlug(row.title || '')
+      if (slug && !entries.has(slug)) entries.set(slug, row.id)
+    }
+    if (data.length < size) return entries
+    offset += size
   }
 }

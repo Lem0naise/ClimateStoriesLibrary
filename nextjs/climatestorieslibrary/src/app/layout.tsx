@@ -1,3 +1,4 @@
+import { origin, siteName } from '@/utils/seo'
 import type { Metadata } from "next";
 import { SUSE } from "next/font/google";
 import "./globals.css";
@@ -10,8 +11,8 @@ const suseFont = SUSE({
 });
 
 export const metadata: Metadata = {
-  title: "Climate Stories Library",
-  description: "The Climate Stories Library provides a platform for individuals and grassroots groups to share their experiences of, and responses to, the climate and nature crisis.",
+  metadataBase: new URL(origin),
+  title: siteName,
   icons: {
     icon: [
       { url: '/favicons/favicon.ico', sizes: 'any' },
@@ -40,7 +41,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en-GB">
       <body
         className={`${suseFont.variable} flex min-h-dvh flex-col antialiased`}
       >

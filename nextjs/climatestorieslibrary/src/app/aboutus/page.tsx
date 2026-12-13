@@ -1,25 +1,9 @@
-import { Metadata } from 'next';
+import { pageMetadata } from '@/utils/seo'
 import Link from "next/link";
 import Image from "next/image";
 import GlobalAdvisors  from '@/components/GlobalAdvisors';
 
-export const metadata: Metadata = {
-  title: 'About Us - Climate Stories Library',
-  description: 'Learn about the Climate Stories Library, a platform amplifying voices from the frontlines of the climate and nature crisis. Meet our team and discover our mission.',
-  keywords: 'climate stories, climate crisis, environmental justice, social justice, storytelling, grassroots movements',
-  openGraph: {
-    title: 'About Us - Climate Stories Library',
-    description: 'Learn about the Climate Stories Library - a platform amplifying voices from the frontlines of the climate crisis.',
-    type: 'website',
-    url: 'https://www.climatestorieslibrary.com/aboutus',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'About Us - Climate Stories Library',
-    description: 'Learn about the Climate Stories Library - a platform amplifying voices from the frontlines of the climate crisis.',
-  }
-};
-
+export const metadata = pageMetadata('/aboutus')
 
 export default function About() {
   return (

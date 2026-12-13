@@ -1,3 +1,6 @@
+import { pageMetadata } from '@/utils/seo'
+export const metadata = pageMetadata('/privacy-policy')
+
 export default function PrivacyPolicy() {
   return (
     <div className="min-h-fit bg-[color:var(--background)] transition-colors duration-300">
