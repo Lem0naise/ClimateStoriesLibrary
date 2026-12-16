@@ -16,7 +16,7 @@ export const pages = {
   '/connect': ['Connect with Climate Organisations', 'Find and contact organisations working on climate, nature, and social justice.'],
   '/news': ['News', 'Stay updated with the latest news, insights, and developments from the Climate Stories Library project.'],
   '/share': ['Share Your Climate Story', 'Learn how to record and share a short video about your experience of the climate and nature crisis, in your own language.'],
-  '/teaching': ['Teaching Resources', 'Free downloadable resources for teachers to help students explore climate stories and understand the social justice dimensions of the climate and nature crisis.'],
+  '/teaching': ['Climate Teaching Resources', 'Free climate teaching resources for schools: download classroom-ready PDFs, lesson plans, worksheets, presentations and zines on climate change, nature and social justice.'],
   '/privacy-policy': ['Privacy Policy', 'How we collect, use, and protect your personal information when you share your climate story.']
 }
 
