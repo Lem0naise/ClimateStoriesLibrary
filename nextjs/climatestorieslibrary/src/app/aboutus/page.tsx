@@ -127,27 +127,28 @@ export default function About() {
             <div className="py-2">
               <div className="flow-root mb-4 sm:flex sm:items-start">
                 <Image
-                  src="/imgs/indigo-horse.webp"
-                  alt="Indigo Nolan"
+                  src="/imgs/jennie.webp"
+                  alt="Jennie Lord"
                   width={120}
                   height={120}
                   className="float-left mr-3 mb-1 h-20 w-20 rounded-full object-cover sm:float-none sm:mb-0 sm:mr-4 sm:h-[120px] sm:w-[120px] flex-shrink-0"
                 />
                 <div className="text-left">
                   <h3 className="text-[color:var(--lightgreen)] text-[clamp(16px,3.5vw,24px)] mb-2 font-semibold">
-                    Indigo Nolan
+                    Jennie Lord
                   </h3>
                   <p className="text-[color:var(--lightgreen)] text-base leading-relaxed opacity-90">
-                    Indigo is a Computer Science student at Southampton,
-                    researching explainable robot swarms, and the developer
-                    behind this website. Outside of coding, Indigo enjoys
-                    travel, photography and writing. You can find out more at{" "}
+                    Jennie is an ecologist, working at a global health institute.
+                    She is amid trying to (un)(re)learn about what it means to be
+                    a scientist &apos;in&apos;, instead of &apos;outside&apos;
+                    society. She will probably still be on this journey way into
+                    retirement. You can find her at{" "}
                     <a
                       target="_blank"
-                      href="https://indigo.spot"
+                      href="https://jenniesuz.bsky.social"
                       className="text-[color:var(--lightgreen)] underline hover:opacity-70"
                     >
-                      indigo.spot
+                      @jenniesuz.bsky.social
                     </a>
                   </p>
                 </div>
