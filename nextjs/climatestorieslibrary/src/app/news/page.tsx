@@ -72,7 +72,7 @@ export default function News() {
             <span className="hidden sm:inline">Climate Stories Library News</span>
             <span className="sm:hidden">Library News</span>
           </h1>
-          <p className="text-[color:var(--lightgreen)] text-base md:text-lg leading-relaxed opacity-90 max-w-[700px] mx-auto mb-4 md:mb-10">
+          <p className="page-intro text-[color:var(--lightgreen)] opacity-90 max-w-[700px] mx-auto mb-4 md:mb-6">
             Stay updated with the latest news, insights, and developments from the Climate Stories Library project.
           </p>
 

@@ -33,13 +33,13 @@ export default function BlogCard({ post, firstImage }: BlogCardProps) {
       {firstImage && (
         <img src={firstImage.image_url} alt="" loading="lazy" className="aspect-video w-full object-cover" />
       )}
-      <div className="p-5 space-y-3">
-        <div className="flex justify-between gap-2 text-sm text-[#52604f]">
+      <div className="p-3.5 sm:p-4 space-y-2">
+        <div className="flex justify-between gap-2 text-xs text-[#52604f]">
           <span>News Article</span>
           {post.created_at && <time dateTime={post.created_at}>{formatDate(post.created_at)}</time>}
         </div>
-        <h2 className="text-xl font-bold leading-tight">{post.title}</h2>
-        {post.content && <p className="text-[var(--foreground)]">{truncateContent(post.content)}</p>}
+        <h2 className="text-base sm:text-lg font-bold leading-snug">{post.title}</h2>
+        {post.content && <p className="hidden sm:line-clamp-2 text-sm leading-relaxed text-[var(--foreground)]">{truncateContent(post.content)}</p>}
       </div>
     </Link>
   )
