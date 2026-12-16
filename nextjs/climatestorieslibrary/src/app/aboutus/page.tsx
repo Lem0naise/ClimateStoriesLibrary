@@ -147,28 +147,27 @@ export default function About() {
             <div className="py-2">
               <div className="flex flex-col sm:flex-row items-center sm:items-start mb-4">
                 <Image
-                  src="/imgs/p2.webp"
-                  alt="Jennie Lord"
+                  src="/imgs/indigo.webp"
+                  alt="Indigo Nolan"
                   width={120}
                   height={120}
                   className="rounded-full mb-3 sm:mb-0 sm:mr-4 flex-shrink-0"
                 />
                 <div className="text-center sm:text-left">
                   <h3 className="text-[color:var(--lightgreen)] text-[clamp(16px,3.5vw,24px)] mb-2 font-semibold">
-                    Jennie Lord
+                    Indigo Nolan
                   </h3>
                   <p className="text-[color:var(--lightgreen)] text-base leading-relaxed opacity-90">
-                    Jennie is an ecologist, working at a global health institute.
-                    She is amid trying to (un)(re)learn about what it means to be
-                    a scientist &apos;in&apos;, instead of &apos;outside&apos;
-                    society. She will probably still be on this journey way into
-                    retirement. You can find her at{" "}
+                    Indigo is a Computer Science student at Southampton,
+                    researching explainable robot swarms, and the developer
+                    behind this website. Outside of coding, Indigo enjoys
+                    travel, photography and writing. You can find out more at{" "}
                     <a
                       target="_blank"
-                      href="https://jenniesuz.bsky.social"
+                      href="https://indigo.spot"
                       className="text-[color:var(--lightgreen)] underline hover:opacity-70"
                     >
-                      @jenniesuz.bsky.social
+                      indigo.spot
                     </a>
                   </p>
                 </div>
