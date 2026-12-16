@@ -32,11 +32,11 @@ export default function About() {
                 Connect
               </Link>
             </div>
-            <div className="flex-1 mt-8 md:mt-0">
-              <h2 className="md:hidden text-[color:var(--lightgreen)] text-[clamp(18px,5vw,40px)] mb-4 md:mb-6 font-bold text-center md:text-left">
+            <div className="flex-1 mt-8 md:mt-0 text-left">
+              <h2 className="md:hidden text-[color:var(--lightgreen)] text-[clamp(18px,5vw,40px)] mb-3 md:mb-6 font-bold text-left">
                 Our Aims
               </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 md:gap-6">
                 {[
                   {
                     title: "Direct Storytelling",
@@ -57,12 +57,12 @@ export default function About() {
                 ].map((aim, index) => (
                   <div
                     key={index}
-                    className="py-2"
+                    className="py-0.5 md:py-2"
                   >
-                    <h3 className="text-[color:var(--lightgreen)] text-[clamp(14px,3vw,20px)] mb-2 md:mb-3 font-semibold">
+                    <h3 className="text-[color:var(--lightgreen)] text-base md:text-[clamp(14px,3vw,20px)] mb-0.5 md:mb-3 font-semibold">
                       {aim.title}
                     </h3>
-                    <p className="text-[color:var(--lightgreen)] text-base leading-relaxed opacity-90">
+                    <p className="text-[color:var(--lightgreen)] text-sm md:text-base leading-snug md:leading-relaxed opacity-90">
                       {aim.desc}
                     </p>
                   </div>
@@ -76,26 +76,6 @@ export default function About() {
 
         <div className="surface mb-4 md:mb-8">
           <h2 className="text-[color:var(--lightgreen)] text-[clamp(18px,4vw,32px)] mb-4 md:mb-6 font-bold">
-            Why Focus on Climate?
-          </h2>
-          <p className="text-[color:var(--lightgreen)] text-base leading-relaxed opacity-90 mb-4">
-            We see the climate crisis as just one of many symptoms of a current way
-            of being, particularly by a global minority. A way of being in the
-            world that has also caused, and is causing, other forms of social and environmental
-            injustice.
-          </p>
-          <p className="text-[color:var(--lightgreen)] text-base leading-relaxed opacity-90">
-            As part of wider forms of unfair disadvantage, the climate crisis is
-            one of the symptoms that affects all of us but in different ways. It
-            connects us globally and, in doing so, it is an issue that can be used
-            to connect with other health and wellbeing inequities, entangled with
-            the climate crisis, which will differ for individuals from different
-            localities and backgrounds.
-          </p>
-        </div>
-
-        <div className="surface mb-4 md:mb-8">
-          <h2 className="text-[color:var(--lightgreen)] text-[clamp(18px,4vw,32px)] mb-4 md:mb-6 font-bold">
             Meet the Team
           </h2>
           <p className="text-[color:var(--lightgreen)] text-base leading-relaxed opacity-90 mb-4 md:mb-6">
@@ -106,15 +86,15 @@ export default function About() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
             <div className="py-2">
-              <div className="flex flex-col sm:flex-row items-center sm:items-start mb-4">
+              <div className="flow-root mb-4 sm:flex sm:items-start">
                 <Image
                   src="/imgs/p1.webp"
                   alt="Juliet Nolan"
                   width={120}
                   height={120}
-                  className="rounded-full mb-3 sm:mb-0 sm:mr-4 flex-shrink-0"
+                  className="float-left mr-3 mb-1 h-20 w-20 rounded-full object-cover sm:float-none sm:mb-0 sm:mr-4 sm:h-[120px] sm:w-[120px] flex-shrink-0"
                 />
-                <div className="text-center sm:text-left">
+                <div className="text-left">
                   <h3 className="text-[color:var(--lightgreen)] text-[clamp(16px,3.5vw,24px)] mb-2 font-semibold">
                     Juliet Nolan
                   </h3>
@@ -145,36 +125,55 @@ export default function About() {
             </div>
 
             <div className="py-2">
-              <div className="flex flex-col sm:flex-row items-center sm:items-start mb-4">
+              <div className="flow-root mb-4 sm:flex sm:items-start">
                 <Image
-                  src="/imgs/p2.webp"
-                  alt="Jennie Lord"
+                  src="/imgs/indigo-horse.webp"
+                  alt="Indigo Nolan"
                   width={120}
                   height={120}
-                  className="rounded-full mb-3 sm:mb-0 sm:mr-4 flex-shrink-0"
+                  className="float-left mr-3 mb-1 h-20 w-20 rounded-full object-cover sm:float-none sm:mb-0 sm:mr-4 sm:h-[120px] sm:w-[120px] flex-shrink-0"
                 />
-                <div className="text-center sm:text-left">
+                <div className="text-left">
                   <h3 className="text-[color:var(--lightgreen)] text-[clamp(16px,3.5vw,24px)] mb-2 font-semibold">
-                    Jennie Lord
+                    Indigo Nolan
                   </h3>
                   <p className="text-[color:var(--lightgreen)] text-base leading-relaxed opacity-90">
-                    Jennie is an ecologist, working at a global health institute.
-                    She is amid trying to (un)(re)learn about what it means to be
-                    a scientist &apos;in&apos;, instead of &apos;outside&apos;
-                    society. She will probably still be on this journey way into
-                    retirement. You can find her at{" "}
+                    Indigo is a Computer Science student at Southampton,
+                    researching explainable robot swarms, and the developer
+                    behind this website. Outside of coding, Indigo enjoys
+                    travel, photography and writing. You can find out more at{" "}
                     <a
                       target="_blank"
-                      href="https://jenniesuz.bsky.social"
+                      href="https://indigo.spot"
                       className="text-[color:var(--lightgreen)] underline hover:opacity-70"
                     >
-                      @jenniesuz.bsky.social
+                      indigo.spot
                     </a>
                   </p>
                 </div>
               </div>
             </div>
           </div>
+        </div>
+
+        <div className="surface mb-4 md:mb-8">
+          <h2 className="text-[color:var(--lightgreen)] text-[clamp(18px,4vw,32px)] mb-4 md:mb-6 font-bold">
+            Why Focus on Climate?
+          </h2>
+          <p className="text-[color:var(--lightgreen)] text-base leading-relaxed opacity-90 mb-4">
+            We see the climate crisis as just one of many symptoms of a current way
+            of being, particularly by a global minority. A way of being in the
+            world that has also caused, and is causing, other forms of social and environmental
+            injustice.
+          </p>
+          <p className="text-[color:var(--lightgreen)] text-base leading-relaxed opacity-90">
+            As part of wider forms of unfair disadvantage, the climate crisis is
+            one of the symptoms that affects all of us but in different ways. It
+            connects us globally and, in doing so, it is an issue that can be used
+            to connect with other health and wellbeing inequities, entangled with
+            the climate crisis, which will differ for individuals from different
+            localities and backgrounds.
+          </p>
         </div>
 
 <section className="surface mb-4 md:mb-8">

@@ -26,6 +26,7 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
 
   const [expandedFilter, setExpandedFilter] = useState<string | null>(null);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [limit, setLimit] = useState(12)
 
   // Load all filter options on component mount
@@ -148,7 +149,8 @@ export default function Home() {
     setExpandedFilter(null)
   };
 
-  const hasActiveFilters = selectedTags.length > 0 || selectedContinents.length > 0 || selectedCountries.length > 0;
+  const activeFilterCount = selectedTags.length + selectedContinents.length + selectedCountries.length;
+  const hasActiveFilters = activeFilterCount > 0;
 
   const groups = [
     { label: 'Categories', options: tags.map(tag => tag.name), selected: selectedTags, toggle: handleTagClick },
@@ -160,11 +162,10 @@ export default function Home() {
     <div className={`min-h-fit bg-[color:var(--background)] transition-colors duration-300 ${getTheme()}`}>
       <div className="site-width page-spacing">
         <div className="surface text-center">
-          <h1 className="page-title">
-            <span className="hidden sm:inline">Explore the Climate Stories Library</span>
-            <span className="sm:hidden">Explore the Library</span>
+          <h1 className="page-title sr-only sm:not-sr-only">
+            Explore the Climate Stories Library
           </h1>
-          <p className="text-[color:var(--lightgreen)] text-base md:text-lg leading-relaxed opacity-90 max-w-[700px] mx-auto mb-4 md:mb-6">
+          <p className="page-intro text-[color:var(--lightgreen)] opacity-90 max-w-[700px] mx-auto mb-3 md:mb-5">
             The Climate Stories Library provides a platform for individuals and grassroots groups to share their experiences of the climate and nature crisis, and other intersecting injustices.
           </p>
 
@@ -176,10 +177,27 @@ export default function Home() {
             </div>
             <aside aria-label="Story filters" className="text-left md:col-start-1 md:row-start-1 md:row-span-2">
               <div className="md:sticky md:top-24 md:max-h-[calc(100dvh-7rem)] md:overflow-auto p-1">
-                {groups.map(group => (
-                  <FilterGroup key={group.label} {...group} expanded={expandedFilter === group.label}
-                    onExpand={() => toggleFilterExpansion(group.label)} />
-                ))}
+                <div className="hidden md:block">
+                  {groups.map(group => (
+                    <FilterGroup key={group.label} {...group} expanded={expandedFilter === group.label}
+                      onExpand={() => toggleFilterExpansion(group.label)} />
+                  ))}
+                </div>
+                <div className="border-y border-[var(--line)] md:hidden">
+                  <button type="button" aria-expanded={filtersOpen} onClick={() => setFiltersOpen(!filtersOpen)}
+                    className="flex w-full items-center justify-between px-2 py-3 font-semibold hover:bg-[var(--tint)]">
+                    Filters{activeFilterCount > 0 && ' (' + activeFilterCount + ')'}
+                    <span aria-hidden="true">{filtersOpen ? '−' : '+'}</span>
+                  </button>
+                  {filtersOpen && (
+                    <div className="pt-1">
+                      {groups.map(group => (
+                        <FilterGroup key={group.label} {...group} expanded={expandedFilter === group.label}
+                          onExpand={() => toggleFilterExpansion(group.label)} />
+                      ))}
+                    </div>
+                  )}
+                </div>
                 {hasActiveFilters && (
                   <div className="flex flex-wrap gap-2 mt-4 text-sm">
                     {groups.map(group => group.selected.map(name => (

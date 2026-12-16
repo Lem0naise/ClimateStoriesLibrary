@@ -48,21 +48,21 @@ export default function GlobalAdvisors() {
               key={adv.id}
               className="bg-[rgba(255,255,255,0.08)] p-4 md:p-6 rounded-lg border border-[rgba(140,198,63,0.2)]"
             >
-              <div className="flex flex-col sm:flex-row items-center sm:items-start mb-4">
+              <div className="flow-root mb-4 sm:flex sm:items-start">
                 {adv.img_url ? (
                   <Image
                     src={adv.img_url}
                     alt={adv.name ?? "Advisor"}
                     width={100}
                     height={100}
-                    className="rounded-full mb-3 sm:mb-0 sm:mr-4 flex-shrink-0 object-contain bg-white/80"
+                    className="float-left mr-3 mb-1 h-20 w-20 rounded-full object-cover bg-white/80 sm:float-none sm:mb-0 sm:mr-4 sm:h-[100px] sm:w-[100px] flex-shrink-0"
                   />
                 ) : (
-                  <div className="w-[100px] h-[100px] rounded-full bg-white/30 flex items-center justify-center text-3xl text-[color:var(--lightgreen)] mb-3 sm:mb-0 sm:mr-4 flex-shrink-0">
+                  <div className="float-left mr-3 mb-1 h-20 w-20 rounded-full bg-white/30 flex items-center justify-center text-3xl text-[color:var(--lightgreen)] sm:float-none sm:mb-0 sm:mr-4 sm:h-[100px] sm:w-[100px] flex-shrink-0">
                     {adv.name?.[0] ?? "?"}
                   </div>
                 )}
-                <div className="text-center sm:text-left">
+                <div className="text-left">
                   <h3 className="text-[color:var(--lightgreen)] text-[clamp(14px,3vw,20px)] mb-2 font-semibold">
                     {adv.name}
                   </h3>

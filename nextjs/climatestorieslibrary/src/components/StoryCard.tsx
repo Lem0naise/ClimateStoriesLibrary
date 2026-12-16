@@ -21,17 +21,17 @@ export default function StoryCard({ story, priority }: { story: Story, priority:
           </svg>
         </div>
       )}
-      <div className="p-4 space-y-3">
-        <div className="flex flex-wrap justify-between gap-1 text-sm text-[#52604f]">
+      <div className="p-3.5 sm:p-4 space-y-2">
+        <div className="flex flex-wrap justify-between gap-x-2 gap-y-0.5 text-xs text-[#52604f]">
           <span>{[story.region, story.country, story.continent].filter(Boolean).join(', ')}</span>
           {story.story_date && !isNaN(Date.parse(story.story_date)) && (
             <time dateTime={story.story_date}>{date.format(new Date(story.story_date))}</time>
           )}
         </div>
-        <h2 className="font-bold text-xl leading-tight">{story.title}</h2>
-        <p className="line-clamp-3 text-[var(--foreground)]">{story.description}</p>
-        <div className="flex flex-wrap gap-1">
-          {topics.map(topic => <span key={topic} className="rounded-md bg-[var(--tint)] px-2 py-1 text-sm">{topic}</span>)}
+        <h2 className="font-bold text-base sm:text-lg leading-snug">{story.title}</h2>
+        <p className="hidden sm:line-clamp-2 text-sm leading-relaxed text-[var(--foreground)]">{story.description}</p>
+        <div className="flex gap-1 overflow-x-auto [scrollbar-width:none]">
+          {topics.map(topic => <span key={topic} className="shrink-0 whitespace-nowrap rounded bg-[var(--tint)] px-1.5 py-0.5 text-xs text-[#52604f]">{topic}</span>)}
         </div>
       </div>
     </Link>
